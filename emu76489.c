@@ -9,6 +9,8 @@
   2015 12-13 : Version 1.21 -- Changed own integer types to C99 stdint.h types.
   2016 09-06 : Version 1.22 -- Support per-channel output.
   2026 07-22 : Version 1.23 -- Added save/load state functionality.
+  2026 11-30 : Version 1.24 -- Fixed the noise period when driven by tone 3 (issue#1).
+                               Fixed the pitch error at quality 1 (issue#2).
 
   References: 
     SN76489 data sheet   
