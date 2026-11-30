@@ -33,8 +33,9 @@ internal_refresh (SNG * sng)
   if (sng->quality)
   {
     sng->base_incr = 1 << GETA_BITS;
-    sng->realstep = (uint32_t) ((1 << 31) / sng->rate);
-    sng->sngstep = (uint32_t) ((1 << 31) / (sng->clk / 16));
+    /* Exact integer ratio: one output sample = clk units, one SNG step (clk/16) = rate*16 units. */
+    sng->realstep = sng->clk;
+    sng->sngstep = sng->rate * 16;
     sng->sngtime = 0;
   }
   else
@@ -179,7 +180,7 @@ update_output (SNG * sng)
 
   /* Noise */
   sng->noise_count += incr;
-  if (sng->noise_count & 0x100)
+  if (sng->noise_count & 0x400)
   {
     if (sng->noise_mode) /* White */
       sng->noise_seed = (sng->noise_seed>>1) | (parity(sng->noise_seed&0x0009)<<15);
